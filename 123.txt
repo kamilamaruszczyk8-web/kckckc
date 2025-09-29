@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Dzień Chłopaka 🎉</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 2.2em;
+      color: #222;
+      margin: 20px;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover { background: #e91e63; }
+    #gift {
+      font-size: 100px;
+      cursor: pointer;
+      display: none;
+      margin-top: 20px;
+    }
+    #surprise {
+      display: none;
+      margin-top: 30px;
+    }
+    #surprise img {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: float 4s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>HEJ MISIU!!! 💙<br>Pamiętasz kim jesteś?<br><b>MOIM CHŁOPCEM!!! 💪</b></h1>
+  <button onclick="showGift()">Kliknij, aby odebrać prezent 🎁</button>
+
+  <div id="gift" onclick="openGift()">🎁</div>
+
+  <div id="surprise">
+    <p>Wszystkiego najlepszego, mój chłopcze! 🎉💙</p>
+    <img src="https://media.giphy.com/media/l0MYGBiI6s3fA4vIY/giphy.gif" alt="Niespodzianka">
+  </div>
+
+  <script>
+    function showGift() {
+      document.getElementById("gift").style.display = "block";
+    }
+
+    function openGift() {
+      document.getElementById("surprise").style.display = "block";
+      for (let i = 0; i < 20; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = "100vh";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
